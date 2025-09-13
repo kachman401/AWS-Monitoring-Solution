@@ -92,11 +92,3 @@ resource "aws_instance" "monitoring_server" {
     Name = "Prometheus-Grafana-Server"
   }
 }
-
-output "prometheus_url" {
-  value = "http://${aws_instance.monitoring_server.public_ip}:9090"
-}
-
-output "grafana_url" {
-  value = "http://${aws_instance.monitoring_server.public_ip}:3000"
-}
