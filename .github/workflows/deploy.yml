@@ -37,11 +37,16 @@ jobs:
         run: echo "EC2_PUBLIC_IP=$(terraform output -raw grafana_url | cut -d'/' -f3 | cut -d':' -f1)" >> $GITHUB_ENV
         working-directory: ./terraform
 
+      - name: SSH Agent
+        uses: webfactory/ssh-agent@v0.7.0
+        with:
+          ssh-private-key: ${{ secrets.AWS_SSH_PRIVATE_KEY }}
+
       - name: SSH and Deploy Docker Containers
         run: |
           # Copy the files over to the EC2 instance
-          scp -o StrictHostKeyChecking=no -i /path/to/your/key.pem ./docker-compose.yml ubuntu@${{ env.EC2_PUBLIC_IP }}:/home/ubuntu/
-          scp -o StrictHostKeyChecking=no -i /path/to/your/key.pem -r ./prometheus ubuntu@${{ env.EC2_PUBLIC_IP }}:/home/ubuntu/
+          scp -o StrictHostKeyChecking=no ./docker-compose.yml ubuntu@${{ env.EC2_PUBLIC_IP }}:/home/ubuntu/
+          scp -o StrictHostKeyChecking=no -r ./prometheus ubuntu@${{ env.EC2_PUBLIC_IP }}:/home/ubuntu/
           
           # SSH into the EC2 instance and run Docker Compose
-          ssh -o StrictHostKeyChecking=no -i /path/to/your/key.pem ubuntu@${{ env.EC2_PUBLIC_IP }} "sudo docker-compose up -d"
+          ssh -o StrictHostKeyChecking=no ubuntu@${{ env.EC2_PUBLIC_IP }} "sudo docker-compose up -d"

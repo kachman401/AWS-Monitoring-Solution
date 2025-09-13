@@ -76,7 +76,7 @@ resource "aws_security_group" "monitoring_sg" {
 resource "aws_instance" "monitoring_server" {
   ami           = "ami-0b0af3e1645084931"
   instance_type = "t2.micro"
-  key_name      = "your-key-pair-name"
+  key_name      = "monitoring-key.pem"
   associate_public_ip_address = true
   subnet_id = aws_subnet.monitoring_subnet.id
   vpc_security_group_ids = [aws_security_group.monitoring_sg.id]
